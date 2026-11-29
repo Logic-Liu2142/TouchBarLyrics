@@ -45,7 +45,7 @@ enum OnlineLyrics {
         var request = URLRequest(url: components.url!)
         request.timeoutInterval = 8
         request.cachePolicy = .reloadIgnoringLocalCacheData
-        request.setValue("TouchBarLyrics/0.5.1 (personal macOS application)", forHTTPHeaderField: "User-Agent")
+        request.setValue("TouchBarLyrics/0.6.0 (personal macOS application)", forHTTPHeaderField: "User-Agent")
         session.dataTask(with: request) { data, response, _ in
             guard (response as? HTTPURLResponse)?.statusCode == 200,
                   let data,

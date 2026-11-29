@@ -1,6 +1,7 @@
 import AppKit
 
 struct MusicSnapshot {
+    let bundleID: String
     let state: String
     let id: String
     let title: String
@@ -50,7 +51,7 @@ final class MusicReader {
             return .failure(.message("無法讀取 Music：\(message)"))
         }
         func field(_ index: Int) -> String { result.atIndex(index)?.stringValue ?? "" }
-        return .success(MusicSnapshot(state: field(1), id: field(2), title: field(3),
+        return .success(MusicSnapshot(bundleID: "com.apple.Music", state: field(1), id: field(2), title: field(3),
                                       artist: field(4), album: field(5),
                                       duration: result.atIndex(6)?.doubleValue ?? 0,
                                       position: result.atIndex(7)?.doubleValue ?? 0,
